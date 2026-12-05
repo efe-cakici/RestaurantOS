@@ -1,0 +1,55 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+PublishTest/
+artifacts/
+
+# IDE and user-specific files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# Local databases and backups
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.bak
+[Bb]ackups/
+
+# Secrets and private configuration
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+secrets.json
+appsettings.Local.json
+
+# Test results and logs
+TestResults/
+*.trx
+*.log
+*.tmp
+*.dmp
+
+# Distribution archives
+*.zip
+*.rar
+*.7z
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store

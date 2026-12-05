@@ -1,0 +1,5 @@
+IF DB_ID('RestaurantOS') IS NULL
+BEGIN
+    CREATE DATABASE RestaurantOS;
+END;
+GO

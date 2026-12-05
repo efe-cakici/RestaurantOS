@@ -1,0 +1,20 @@
+﻿RestaurantOS — Personal Use and Source Inspection License
+Copyright (c) 2026 Efe Çakıcı. All rights reserved.
+
+ENGLISH
+Permission is granted, free of charge, to download and run the official RestaurantOS distribution for personal, non-commercial use and educational or portfolio evaluation, and to inspect its publicly available source code.
+
+Except as expressly permitted above, by applicable law, or by the applicable GitHub Terms of Service (including viewing and forking through GitHub), no permission is granted to modify, redistribute, commercially exploit, sell, sublicense, or incorporate the project's protected code or assets into other projects without prior written permission from the rights holder.
+
+This license applies only to materials over which the RestaurantOS author holds the relevant rights. Third-party software and materials remain governed by their respective licenses; this license does not restrict rights granted by those licenses.
+
+RestaurantOS is provided as is, without warranties to the extent permitted by applicable law. The author is not liable for damages arising from use of the software to the extent permitted by applicable law. Mandatory statutory rights are unaffected.
+
+TÜRKÇE
+RestaurantOS'un resmi dağıtımını ücretsiz olarak indirmeye, kişisel ve ticari olmayan amaçlarla çalıştırmaya, eğitim ve portföy değerlendirmesi için kullanmaya ve kamuya açık kaynak kodunu incelemeye izin verilir.
+
+Yukarıda açıkça izin verilen durumlar, yürürlükteki hukuk ve geçerli GitHub Kullanım Koşulları (GitHub üzerinden görüntüleme ve fork dahil) dışında, hak sahibinin önceden yazılı izni olmadan projenin koruma kapsamındaki kod veya varlıklarının değiştirilmesine, yeniden dağıtılmasına, ticari olarak kullanılmasına, satılmasına, alt lisanslanmasına veya başka projelere dahil edilmesine izin verilmez.
+
+Bu lisans yalnızca RestaurantOS geliştiricisinin ilgili haklara sahip olduğu materyalleri kapsar. Üçüncü taraf yazılım ve materyaller kendi lisanslarına tabidir; bu metin söz konusu lisanslarla verilen hakları kısıtlamaz.
+
+RestaurantOS yürürlükteki hukukun izin verdiği ölçüde herhangi bir garanti olmaksızın mevcut haliyle sunulur. Geliştirici, hukukun izin verdiği ölçüde yazılım kullanımından kaynaklanan zararlardan sorumlu değildir. Emredici yasal haklar saklıdır.

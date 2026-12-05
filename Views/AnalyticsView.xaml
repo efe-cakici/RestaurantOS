@@ -1,0 +1,259 @@
+<UserControl x:Class="RestaurantOS.Views.AnalyticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Segoe UI" Foreground="#EFDBCA" UseLayoutRounding="True"
+             SnapsToDevicePixels="True" ClipToBounds="True">
+    <UserControl.Resources>
+        <!-- REVENUE CHART TOOLTIP -->
+<Style x:Key="RevenueChartToolTipStyle"
+       TargetType="ToolTip">
+
+    <Setter Property="Background" Value="#39271C"/>
+    <Setter Property="BorderBrush" Value="#A47B4E"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="7,4"/>
+    <Setter Property="MinWidth" Value="70"/>
+    <Setter Property="HasDropShadow" Value="False"/>
+    <Setter Property="UseLayoutRounding" Value="True"/>
+    <Setter Property="SnapsToDevicePixels" Value="True"/>
+    <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="ToolTip">
+
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}"
+                        CornerRadius="5">
+
+                    <ContentPresenter HorizontalAlignment="Center"/>
+
+                </Border>
+
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+
+</Style>
+        <LinearGradientBrush x:Key="AnalyticsBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#25170F" Offset="0"/>
+            <GradientStop Color="#19130F" Offset="0.55"/>
+            <GradientStop Color="#1D1410" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="KpiBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#52301A" Offset="0"/>
+            <GradientStop Color="#352117" Offset="0.48"/>
+            <GradientStop Color="#251911" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="PanelBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#342115" Offset="0"/>
+            <GradientStop Color="#291B13" Offset="0.55"/>
+            <GradientStop Color="#221810" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="ProductBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#3B2518" Offset="0"/>
+            <GradientStop Color="#281A12" Offset="1"/>
+        </LinearGradientBrush>
+        <Style x:Key="GoldIcon" TargetType="Path">
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Stroke" Value="#F3B45B"/>
+            <Setter Property="StrokeThickness" Value="1.9"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+            <Setter Property="StrokeStartLineCap" Value="Round"/>
+            <Setter Property="StrokeEndLineCap" Value="Round"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="MonthNavButton" TargetType="Button">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Foreground" Value="#E6BD8D"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="MonthButtonSurface"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="#FFE0AD"/>
+                                <Setter TargetName="MonthButtonSurface" Property="Background" Value="#256F4C30"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="MonthButtonSurface" Property="Background" Value="#407C5535"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.32"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="AnalyticsPanel" TargetType="Border">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderBrush" Value="#765031"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="{StaticResource PanelBackground}"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+        <Style x:Key="KpiCard" TargetType="Border" BasedOn="{StaticResource AnalyticsPanel}">
+            <Setter Property="Background" Value="{StaticResource KpiBackground}"/>
+            <Setter Property="BorderBrush" Value="#97653C"/>
+            <Setter Property="Padding" Value="9"/>
+        </Style>
+        <Style x:Key="TopProductCard" TargetType="Border" BasedOn="{StaticResource AnalyticsPanel}">
+            <Setter Property="Background" Value="{StaticResource ProductBackground}"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="CornerRadius" Value="10"/>
+        </Style>
+        <DataTemplate x:Key="TopProductTemplate">
+            <Border Style="{StaticResource TopProductCard}" Margin="4,0" ClipToBounds="True">
+                <Viewbox Stretch="Uniform">
+                    <Grid Width="245" Height="195">
+                        <Grid.RowDefinitions><RowDefinition Height="43"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0">
+                            <TextBlock Text="{Binding Category}" FontSize="19" FontWeight="SemiBold"/>
+                            <TextBlock Text="|" Foreground="#AD927B" Margin="8,0" FontSize="19" Visibility="{Binding RankVisibility}"/>
+                            <TextBlock Text="#1" Foreground="#FFC05C" FontWeight="Bold" FontSize="22" FontStyle="Italic" Visibility="{Binding RankVisibility}"/>
+                        </StackPanel>
+                        <Grid Grid.Row="1" Visibility="{Binding SalesVisibility}">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="98"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Image Source="{Binding Image}" Stretch="Uniform" Width="98" Height="135" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <StackPanel Grid.Column="1" Margin="5,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="66" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" Margin="0,0,0,12"/>
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,0,9">
+                                    <StackPanel Orientation="Horizontal" >
+<Path Data="M12,2 L22,7 L22,17 L12,22 L2,17 L2,7 Z M2,7 L12,12 L22,7 M12,12 L12,22 M7,4.5 L17,9.5" Width="18" Height="18" Margin="0,0,5,0" Style="{StaticResource GoldIcon}"/><TextBlock Text="{Binding UnitsLabel}" FontSize="15" VerticalAlignment="Center" ToolTip="{Binding UnitsLabel}"/>
+                                    </StackPanel>
+                                </Viewbox>
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal">
+<Path Data="M3,6 C3,2 21,2 21,6 C21,10 3,10 3,6 Z M3,6 L3,11 C3,15 21,15 21,11 L21,6 M3,11 L3,16 C3,20 21,20 21,16 L21,11" Width="18" Height="18" Margin="0,0,5,0" Style="{StaticResource GoldIcon}"/><TextBlock Text="{Binding RevenueLabel}" FontSize="15" VerticalAlignment="Center" ToolTip="{Binding RevenueLabel}"/>
+                                    </StackPanel>
+                                </Viewbox>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Grid.Row="1" Text="No sales yet" Visibility="{Binding EmptyVisibility}" Foreground="#BCA18B" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </Viewbox>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid Background="{StaticResource AnalyticsBackground}">
+        <Grid Margin="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="23*"/>
+                <RowDefinition Height="39*"/>
+                <RowDefinition Height="38*"/>
+            </Grid.RowDefinitions>
+            <UniformGrid Columns="4" Rows="1" Margin="-4,0,-4,12">
+                <Border Style="{StaticResource KpiCard}" Margin="4,0">
+                    <Viewbox Stretch="Uniform">
+                        <Grid Width="242" Height="128">
+                            <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"><Path Data="M3,6 C3,2 21,2 21,6 C21,10 3,10 3,6 Z M3,6 L3,11 C3,15 21,15 21,11 L21,6 M3,11 L3,16 C3,20 21,20 21,16 L21,11" Width="34" Height="34" Margin="0,0,8,0" Style="{StaticResource GoldIcon}"/><TextBlock Text="Total Revenue" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                            <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="DownOnly" Margin="3,2,3,8">
+                                <TextBlock x:Name="RevenueValue" Text="—" FontSize="42" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </Viewbox>
+                        </Grid>
+                    </Viewbox>
+                </Border>
+                <Border Style="{StaticResource KpiCard}" Margin="4,0">
+                    <Viewbox Stretch="Uniform">
+                        <Grid Width="242" Height="128">
+                            <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"><Path Data="M5,3 L19,3 L19,21 L16,19 L13,21 L10,19 L7,21 L5,19 Z M8,7 L16,7 M8,11 L16,11 M8,15 L13,15" Width="34" Height="34" Margin="0,0,8,0" Style="{StaticResource GoldIcon}"/><TextBlock Text="Total Orders" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                            <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="DownOnly" Margin="3,2,3,8">
+                                <TextBlock x:Name="OrdersValue" Text="—" FontSize="42" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </Viewbox>
+                        </Grid>
+                    </Viewbox>
+                </Border>
+                <Border Style="{StaticResource KpiCard}" Margin="4,0">
+                    <Viewbox Stretch="Uniform">
+                        <Grid Width="242" Height="128">
+                            <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"><Path Data="M2,19 L22,19 M4,16 C4,6 20,6 20,16 Z M12,5 L12,3 M10,3 L14,3 M3,21 L21,21" Width="34" Height="34" Margin="0,0,8,0" Style="{StaticResource GoldIcon}"/><TextBlock Text="Average Order Value" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                            <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="DownOnly" Margin="3,2,3,8">
+                                <TextBlock x:Name="AverageValue" Text="—" FontSize="42" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </Viewbox>
+                        </Grid>
+                    </Viewbox>
+                </Border>
+                <Border Style="{StaticResource KpiCard}" Margin="4,0">
+                    <Viewbox Stretch="Uniform">
+                        <Grid Width="242" Height="128">
+                            <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"><Path Data="M12,3 A4,4 0 1 1 11.99,11 A4,4 0 0 1 12,3 M5,21 L5,17 Q5,13 12,13 Q19,13 19,17 L19,21 Z M4,5 Q-1,8 3,12 M2,14 Q0,16 0,20 L3,20 M20,5 Q25,8 21,12 M22,14 Q24,16 24,20 L21,20" Width="34" Height="34" Margin="0,0,8,0" Style="{StaticResource GoldIcon}"/><TextBlock Text="Total Guests" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                            <Viewbox Grid.Row="1" Stretch="Uniform" StretchDirection="DownOnly" Margin="3,2,3,8">
+                                <TextBlock x:Name="GuestsValue" Text="—" FontSize="42" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </Viewbox>
+                        </Grid>
+                    </Viewbox>
+                </Border>
+            </UniformGrid>
+            <Border Grid.Row="1" Style="{StaticResource AnalyticsPanel}" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Grid Margin="1,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="M2,18 L8,12 L13,15 L22,5 M15,5 L22,5 L22,12"
+                                  Width="28" Height="28" Margin="0,0,10,0"
+                                  Style="{StaticResource GoldIcon}"/>
+                            <TextBlock Text="30-Day Revenue Trend" FontSize="20"
+                                       FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel x:Name="MonthNavigation" Grid.Column="1"
+                                    Orientation="Horizontal" VerticalAlignment="Center"
+                                    Visibility="Collapsed" Margin="12,0,0,0">
+                            <Button x:Name="PreviousMonthButton" Style="{StaticResource MonthNavButton}"
+                                    Click="PreviousMonth_Click" ToolTip="Previous month"
+                                    AutomationProperties.Name="Previous month">
+                                <Path Data="M9,2 L3,8 L9,14" Width="7" Height="12" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"/>
+                            </Button>
+                            <TextBlock x:Name="MonthLabel" Text="Month 1" FontSize="14"
+                                       Foreground="#E6BD8D" FontWeight="SemiBold" MinWidth="80"
+                                       Margin="5,0" TextAlignment="Center" VerticalAlignment="Center"/>
+                            <Button x:Name="NextMonthButton" Style="{StaticResource MonthNavButton}"
+                                    Click="NextMonth_Click" ToolTip="Next month"
+                                    AutomationProperties.Name="Next month">
+                                <Path Data="M3,2 L9,8 L3,14" Width="7" Height="12" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <Canvas x:Name="RevenueChart" Grid.Row="1" ClipToBounds="True" Background="Transparent" SizeChanged="Chart_SizeChanged"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="2" Style="{StaticResource AnalyticsPanel}">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="1,0,0,9"><Path Data="M7,3 L17,3 L17,10 Q17,15 12,15 Q7,15 7,10 Z M7,5 L3,5 L3,8 Q3,12 7,12 M17,5 L21,5 L21,8 Q21,12 17,12 M12,15 L12,20 M7,21 L17,21" Width="28" Height="28" Margin="0,0,10,0" Style="{StaticResource GoldIcon}"/><TextBlock Text="Top Selling Products" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                    <ItemsControl x:Name="TopProducts" Grid.Row="1" Margin="-4,0" ItemTemplate="{StaticResource TopProductTemplate}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4" Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+            <Border x:Name="ErrorNotice" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Visibility="Collapsed" Background="#EE38251B" BorderBrush="#A36C43" BorderThickness="1" CornerRadius="7" Padding="8,5" Margin="0,0,0,15" IsHitTestVisible="False">
+                <TextBlock x:Name="ErrorText" Foreground="#F0C3A0" FontSize="12"/>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

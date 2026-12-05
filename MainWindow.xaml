@@ -1,0 +1,917 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:controls="clr-namespace:RestaurantOS.Controls"
+        xmlns:views="clr-namespace:RestaurantOS.Views"
+        x:Class="RestaurantOS.MainWindow"
+        Icon="/Assets/Icons/RestaurantOS.ico"
+        Title="RestaurantOS"
+        Width="1136"
+        Height="728"
+        MinWidth="950"
+        MinHeight="550"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Normal"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="#241916"
+        FontFamily="Segoe UI"
+        StateChanged="Window_StateChanged"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <!-- Özel Windows başlık çubuğu -->
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome
+            CaptionHeight="30"
+            ResizeBorderThickness="6"
+            GlassFrameThickness="0"
+            CornerRadius="6"
+            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+
+      <!-- Window controls: minimal design without hover effects. -->
+<Style x:Key="TitleButtonStyle" TargetType="Button">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="#E2C9AF"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Width" Value="46"/>
+    <Setter Property="Height" Value="36"/>
+    <Setter Property="Cursor" Value="Hand"/>
+
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="Button">
+                <Border Background="Transparent">
+                    <ContentPresenter
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+
+<Style x:Key="CloseButtonStyle"
+       TargetType="Button"
+       BasedOn="{StaticResource TitleButtonStyle}"/>
+
+        <!-- SOL MENÜ BUTON TASARIMI -->
+       
+<!-- Selected glass background -->
+<LinearGradientBrush x:Key="SidebarSelectedGlass"
+                     StartPoint="0,0"
+                     EndPoint="0.25,1">
+    <GradientStop Color="#A0F8DAB5" Offset="0"/>
+    <GradientStop Color="#76E8BE91" Offset="0.35"/>
+    <GradientStop Color="#50B98754" Offset="0.62"/>
+    <GradientStop Color="#65D9AD79" Offset="1"/>
+</LinearGradientBrush>
+
+<!-- Sidebar glass button -->
+<Style x:Key="SidebarButtonStyle" TargetType="Button">
+
+    <Setter Property="Height" Value="42"/>
+    <Setter Property="Margin" Value="0,4"/>
+    <Setter Property="Padding" Value="13,0"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="#F2E8E2"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="Button">
+
+                <Grid>
+
+                    <!-- Base surface -->
+                    <Border x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="9"/>
+
+                    <!-- Glass reflection -->
+                    <Border x:Name="GlassReflection"
+                            CornerRadius="9"
+                            Opacity="0"
+                            IsHitTestVisible="False">
+
+                        <Border.Background>
+                            <LinearGradientBrush
+                                StartPoint="0,0"
+                                EndPoint="1,1">
+
+                                <GradientStop Color="#35FFE1B9"
+                                              Offset="0"/>
+
+                                <GradientStop Color="#12D6A480"
+                                              Offset="0.5"/>
+
+                                <GradientStop Color="#20C58C52"
+                                              Offset="1"/>
+
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                    </Border>
+
+                    <!-- Subtle illuminated edge -->
+                    <Border x:Name="GlassEdge"
+                            CornerRadius="9"
+                            BorderThickness="1"
+                            BorderBrush="#70DFB183"
+                            Opacity="0"
+                            IsHitTestVisible="False"/>
+
+                    <!-- Original button content -->
+                    <ContentPresenter
+                        Margin="{TemplateBinding Padding}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"/>
+
+                </Grid>
+
+                <ControlTemplate.Triggers>
+
+                    <!-- Selected page -->
+                    <Trigger Property="Background"
+         Value="{StaticResource SidebarSelectedGlass}">
+
+    <Setter TargetName="GlassReflection"
+            Property="Opacity"
+            Value="0.58"/>
+
+    <Setter TargetName="GlassEdge"
+            Property="Opacity"
+            Value="1"/>
+
+    <Setter TargetName="GlassEdge"
+            Property="BorderBrush"
+            Value="#B6F2D8BE"/>
+
+</Trigger>
+
+                    <!-- Hover -->
+                    <Trigger Property="IsMouseOver"
+                             Value="True">
+
+                        <Setter TargetName="GlassReflection"
+                                Property="Opacity"
+                                Value="1"/>
+
+                        <Setter TargetName="GlassEdge"
+                                Property="Opacity"
+                                Value="0.75"/>
+
+                    </Trigger>
+
+                    <!-- Pressed -->
+                    <Trigger Property="IsPressed"
+                             Value="True">
+
+                        <Setter TargetName="GlassReflection"
+                                Property="Opacity"
+                                Value="0.6"/>
+
+                        <Setter TargetName="GlassEdge"
+                                Property="BorderBrush"
+                                Value="#E5BD88"/>
+
+                        <Setter TargetName="GlassEdge"
+                                Property="Opacity"
+                                Value="1"/>
+
+                    </Trigger>
+
+                </ControlTemplate.Triggers>
+
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+
+</Style>
+
+
+    </Window.Resources>
+
+    <!-- ANA PENCERE -->
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ÜST BAŞLIK ÇUBUĞU -->
+        <Grid Grid.Row="0">
+            <Grid.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#513522" Offset="0"/>
+        <GradientStop Color="#402B1F" Offset="0.50"/>
+        <GradientStop Color="#302119" Offset="1"/>
+    </LinearGradientBrush>
+</Grid.Background>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="46"/>
+                <ColumnDefinition Width="46"/>
+                <ColumnDefinition Width="46"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="RestaurantOS"
+                       Foreground="#D4A373"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       Margin="18,0,0,0"/>
+
+            <!-- Küçült -->
+            <Button Grid.Column="1"
+                    Style="{StaticResource TitleButtonStyle}"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                    AutomationProperties.Name="Minimize"
+                    ToolTip="Minimize"
+                    Click="Minimize_Click">
+                <Canvas Width="16" Height="16" IsHitTestVisible="False">
+                    <Path Data="M2.5,8 L13.5,8"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.15"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"
+                          Fill="Transparent"/>
+                </Canvas>
+            </Button>
+
+            <!-- Büyüt -->
+            <Button x:Name="MaximizeButton" Grid.Column="2"
+                    Style="{StaticResource TitleButtonStyle}"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                    AutomationProperties.Name="Maximize"
+                    ToolTip="Maximize"
+                    Click="Maximize_Click">
+                <Canvas Width="16" Height="16" IsHitTestVisible="False">
+                    <Path x:Name="MaximizeGlyph" Data="M3,3 H13 V13 H3 Z"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.15"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"
+                          Fill="Transparent"/>
+                </Canvas>
+            </Button>
+
+            <!-- Kapat -->
+            <Button Grid.Column="3"
+                    Style="{StaticResource CloseButtonStyle}"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                    AutomationProperties.Name="Close"
+                    ToolTip="Close"
+                    Click="Close_Click">
+                <Canvas Width="16" Height="16" IsHitTestVisible="False">
+                    <Path Data="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.15"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"
+                          Fill="Transparent"/>
+                </Canvas>
+            </Button>
+
+        </Grid>
+
+        <!-- ANA İÇERİK YERLEŞİMİ -->
+        <Grid Grid.Row="1" Background="#1A1719">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="215"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- SOL SIDEBAR -->
+            <Border x:Name="SidebarPanel"
+        Grid.Column="0"
+        BorderBrush="{Binding BorderBrush, ElementName=WindowFrameOutline}"
+        BorderThickness="0,0,1,0"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+
+    <Border.Background>
+        <ImageBrush
+            ImageSource="/Assets/Backgrounds/Sidebar_Background.png"
+            Stretch="Fill"
+            AlignmentX="Center"
+            AlignmentY="Center"
+            Opacity="1.0"/>
+    </Border.Background>
+
+    <Grid Margin="12,20,12,16">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- RESTAURANTOS LOGOSU -->
+                    <StackPanel Grid.Row="0"
+                                Orientation="Horizontal"
+                                Margin="10,2,0,22">
+
+                        <!-- RESTAURANTOS CHEF LOGO -->
+<Viewbox Width="30"
+         Height="34"
+         Margin="0,0,10,0"
+         VerticalAlignment="Center"
+         Stretch="Uniform">
+
+    <Canvas Width="100" Height="110">
+
+        <Canvas.Resources>
+
+            <LinearGradientBrush x:Key="ChefGoldBrush"
+                                 StartPoint="0,0"
+                                 EndPoint="0.8,1">
+
+                <GradientStop Color="#FFE3A3" Offset="0"/>
+                <GradientStop Color="#F5C36D" Offset="0.30"/>
+                <GradientStop Color="#D58B32" Offset="0.65"/>
+                <GradientStop Color="#F4B95C" Offset="1"/>
+
+            </LinearGradientBrush>
+
+        </Canvas.Resources>
+
+        <Canvas.Effect>
+            <DropShadowEffect Color="#EBA447"
+                              BlurRadius="7"
+                              ShadowDepth="0"
+                              Opacity="0.40"/>
+        </Canvas.Effect>
+
+        <!-- ANA SAPKA CIZGISI -->
+        <Path Data="M25,88
+                    C25,76 21,72 13,69
+                    C2,64 0,49 8,40
+                    C16,30 28,31 35,35
+                    C40,20 62,18 72,35
+                    C84,29 97,37 98,49
+                    C99,60 91,67 83,70
+                    C76,73 75,80 75,88"
+              Stroke="{StaticResource ChefGoldBrush}"
+              StrokeThickness="4"
+              StrokeStartLineCap="Round"
+              StrokeEndLineCap="Round"
+              StrokeLineJoin="Round"/>
+
+        <!-- SAPKANIN ALT BANDI -->
+        <Path Data="M25,87
+                    Q50,76 75,87
+                    L75,98
+                    Q50,87 25,98 Z"
+              Stroke="{StaticResource ChefGoldBrush}"
+              StrokeThickness="3.5"
+              StrokeLineJoin="Round"/>
+
+        <!-- SOL IC KIVRIM -->
+        <Path Data="M20,57
+                    C32,60 39,69 40,81
+                    C36,70 29,63 20,57 Z"
+              Fill="{StaticResource ChefGoldBrush}"
+              Opacity="0.80"/>
+
+        <!-- ORTA IC KIVRIM -->
+        <Path Data="M45,50
+                    C56,58 58,70 51,82
+                    C54,69 51,59 45,50 Z"
+              Fill="{StaticResource ChefGoldBrush}"
+              Opacity="0.90"/>
+
+        <!-- SAG IC KIVRIM -->
+        <Path Data="M80,57
+                    C67,60 60,70 60,81
+                    C65,70 71,63 80,57 Z"
+              Fill="{StaticResource ChefGoldBrush}"
+              Opacity="0.80"/>
+
+        <!-- SOL BUHAR -->
+        <Path Data="M39,19
+                    C29,12 33,7 40,4
+                    C34,11 36,15 39,19 Z"
+              Fill="{StaticResource ChefGoldBrush}"/>
+
+        <!-- ORTA BUHAR -->
+        <Path Data="M52,20
+                    C41,11 62,9 53,0
+                    C70,10 47,13 52,20 Z"
+              Fill="{StaticResource ChefGoldBrush}"/>
+
+        <!-- SAG BUHAR -->
+        <Path Data="M64,21
+                    C58,14 72,13 73,7
+                    C77,16 63,16 64,21 Z"
+              Fill="{StaticResource ChefGoldBrush}"/>
+
+    </Canvas>
+
+</Viewbox>
+
+                        <TextBlock x:Name="SidebarRestaurantName" Text="RestaurantOS"
+                                   MaxWidth="140" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#FFF4EC"
+                                   VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                    <!-- ANA MENÜ -->
+                    <Grid Grid.Row="1">
+
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*" MaxHeight="10"/>
+
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*" MaxHeight="10"/>
+
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*" MaxHeight="10"/>
+
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*" MaxHeight="10"/>
+
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="10*"/>
+    </Grid.RowDefinitions>
+
+                        <!-- NEW ORDER -->
+                        <Button x:Name="NewOrderNavButton"
+                            Grid.Row="0"
+                                Style="{StaticResource SidebarButtonStyle}"
+                                Background="Transparent"
+                                Click="NewOrderNav_Click">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <Path Width="19"
+      Height="19"
+      Margin="0,0,12,0"
+      Stretch="Uniform"
+      Stroke="#E7D9D1"
+      StrokeThickness="1.7"
+      StrokeStartLineCap="Round"
+      StrokeEndLineCap="Round"
+      StrokeLineJoin="Round"
+      Fill="Transparent"
+      Data="M4,3 L20,3 L20,21
+            L16,18 L12,21
+            L8,18 L4,21 Z
+            M8,7 L16,7
+            M8,11 L16,11
+            M8,15 L13,15"/>
+
+                                <TextBlock Text="New Order"
+                                           VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <!-- FLOOR PLAN -->
+                        <Button x:Name="FloorPlanNavButton"
+                            Grid.Row="2"
+                                Style="{StaticResource SidebarButtonStyle}"
+                                Background="{StaticResource SidebarSelectedGlass}"
+                                Click="FloorPlanNav_Click">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <Path Data="M12,2 L2,7 L12,12 L22,7 Z
+                                            M2,12 L12,17 L22,12
+                                            M2,17 L12,22 L22,17"
+                                      Stroke="#FFFFFF"
+                                      StrokeThickness="1.7"
+                                      StrokeLineJoin="Round"
+                                      Fill="Transparent"
+                                      Width="19"
+                                      Height="19"
+                                      Stretch="Uniform"
+                                      Margin="0,0,12,0"/>
+                                <TextBlock Text="Floor Plan"
+                                           VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <!-- KITCHEN -->
+                        <Button x:Name="KitchenNavButton"
+                            Grid.Row="4"
+                                Style="{StaticResource SidebarButtonStyle}"
+                                Click="KitchenNav_Click">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <Path Data="M4,9 L20,9 L19,19
+                                            Q19,21 17,21 L7,21
+                                            Q5,21 5,19 Z
+                                            M8,4 L8,7
+                                            M12,3 L12,7
+                                            M16,4 L16,7"
+                                      Stroke="#E7D9D1"
+                                      StrokeThickness="1.7"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      Fill="Transparent"
+                                      Width="19"
+                                      Height="19"
+                                      Stretch="Uniform"
+                                      Margin="0,0,12,0"/>
+
+                                <TextBlock Text="Kitchen"
+                                           VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <!-- MENU MANAGEMENT -->
+                        <Button x:Name="MenuManagementNavButton" Style="{StaticResource SidebarButtonStyle}" Click="MenuManagementNav_Click" Grid.Row="6">
+                              
+                            <StackPanel Orientation="Horizontal">
+
+                                <Path Data="M12,6
+                                            C9,4 6,4 3,5
+                                            L3,20
+                                            C6,19 9,19 12,21
+                                            C15,19 18,19 21,20
+                                            L21,5
+                                            C18,4 15,4 12,6 Z
+                                            M12,6 L12,21"
+                                      Stroke="#E7D9D1"
+                                      StrokeThickness="1.7"
+                                      StrokeLineJoin="Round"
+                                      Fill="Transparent"
+                                      Width="19"
+                                      Height="19"
+                                      Stretch="Uniform"
+                                      Margin="0,0,12,0"/>
+
+                                <TextBlock Text="Menu Management"
+                                           VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <!-- ANALYTICS -->
+                        <Button x:Name="AnalyticsNavButton" Style="{StaticResource SidebarButtonStyle}" Click="AnalyticsNav_Click" Grid.Row="8" >
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <Path Data="M4,20 L4,13 L8,13 L8,20
+                                            M10,20 L10,9 L14,9 L14,20
+                                            M16,20 L16,4 L20,4 L20,20"
+                                      Stroke="#E7D9D1"
+                                      StrokeThickness="1.7"
+                                      StrokeLineJoin="Round"
+                                      Fill="Transparent"
+                                      Width="19"
+                                      Height="19"
+                                      Stretch="Uniform"
+                                      Margin="0,0,12,0"/>
+
+                                <TextBlock Text="Analytics"
+                                           VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                                </Button>
+
+    </Grid>
+
+    <!-- SETTINGS EN ALTTA -->
+    <StackPanel Grid.Row="2">
+
+                        <Border Height="1"
+        Background="#79563C"
+        Margin="10,0,10,12"
+        SnapsToDevicePixels="True"/>
+
+                        <Button x:Name="SettingsNavButton" Style="{StaticResource SidebarButtonStyle}" Click="SettingsNav_Click">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <Path Width="19"
+      Height="19"
+      Margin="0,0,12,0"
+      Stretch="Uniform"
+      Stroke="#E7D9D1"
+      StrokeThickness="1.7"
+      StrokeStartLineCap="Round"
+      StrokeEndLineCap="Round"
+      StrokeLineJoin="Round"
+      Fill="Transparent"
+      Data="M9,3 H15
+            L15.8,6 L18,7 L20.8,6.2
+            L23,10 L21,12 L21,14
+            L23,16 L20.8,20 L18,19
+            L15.8,20 L15,23 H9
+            L8.2,20 L6,19 L3.2,20
+            L1,16 L3,14 L3,12
+            L1,10 L3.2,6.2 L6,7
+            L8.2,6 Z
+            M16,13
+            A4,4 0 1 1 8,13
+            A4,4 0 1 1 16,13 Z"/>
+
+                                <TextBlock Text="Settings"
+                                           VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+            <!-- SAĞ TARAF: SALON EKRANI -->
+            <Grid x:Name="FloorPlanPage"
+      Grid.Column="1">
+
+    <Grid.Background>
+        <ImageBrush
+            ImageSource="/Assets/Backgrounds/FloorPlan_Background.png"
+            Stretch="Fill"
+            AlignmentX="Center"
+            AlignmentY="Center"
+            Opacity="1.0"/>
+    </Grid.Background>
+
+                <!-- Restoran görseli orantılı ölçeklenir -->
+                <Viewbox Stretch="Uniform">
+
+                    <Canvas x:Name="FloorPlanCanvas"
+                            Width="1600"
+                            Height="900"
+                            ClipToBounds="True"
+                            Background="Transparent">
+
+                        <!-- KATMAN 0: SABİT SALON -->
+                        <Image x:Name="RestaurantBackground"
+                               Source="/Assets/Backgrounds/base_restaurant.png"
+                               Canvas.Left="0"
+                               Canvas.Top="0"
+                               Width="1600"
+                               Height="900"
+                               Stretch="Fill"
+                               Panel.ZIndex="0"
+                               IsHitTestVisible="False"/>
+
+                        <!-- MEVCUT MASA, MÜŞTERİ VE TEMİZLİK KATMANI -->
+                        <Canvas x:Name="FloorPlanVisualLayer"
+                                Width="1600"
+                                Height="900"
+                                Panel.ZIndex="10"
+                                IsHitTestVisible="False"/>
+
+                        <!-- YENİ: HAZIR SERVİS TEPSİLERİ -->
+                        <Canvas x:Name="FloorPlanReadyTrayLayer"
+                                Width="1600"
+                                Height="900"
+                                Panel.ZIndex="15"
+                                IsHitTestVisible="False"/>
+
+                        <!-- YENİ: GARSON KATMANI -->
+                        <Canvas x:Name="FloorPlanWaiterLayer"
+                                Width="1600"
+                                Height="900"
+                                Panel.ZIndex="20"
+                                IsHitTestVisible="False"/>
+
+                        <!-- DURUM BALONLARI -->
+                        <Canvas x:Name="TableStatusLayer"
+                                Width="1600"
+                                Height="900"
+                                Panel.ZIndex="30"
+                                IsHitTestVisible="False"/>
+
+                        <!-- ETKİLEŞİMLİ KONTROLLER -->
+                        <Canvas x:Name="TableHitboxLayer"
+                                Width="1600"
+                                Height="900"
+                                Panel.ZIndex="40"/>
+
+                        <!-- CASHIER INTERACTION HITBOX -->
+                        <Path x:Name="CashierHitbox"
+                              Panel.ZIndex="45"
+                              Canvas.Left="0"
+                              Canvas.Top="0"
+                              Stretch="None"
+                              Fill="Transparent"
+                              StrokeThickness="1.8"
+                              StrokeLineJoin="Round"
+                              Cursor="Hand"
+                              MouseLeftButtonDown="CashierHitbox_Click"
+
+                              Data="M365,630
+                                    Q365,617 371,606
+                                    Q376,594 390,594
+                                    Q405,594 409,609
+                                    L410,625
+                                    L430,640
+                                    L438,630
+                                    L431,622
+                                    L431,604
+                                    Q432,586 451,585
+                                    L517,585
+                                    Q537,585 537,604
+                                    L537,611
+                                    Q537,630 518,630
+                                    L458,630
+                                    L450,636
+                                    L462,642
+                                    L460,660
+                                    L478,673
+                                    L478,749
+                                    Q478,755 465,759
+                                    L429,765
+                                    L410,761
+                                    L399,769
+                                    L383,769
+                                    Q369,767 369,757
+                                    L366,706
+                                    L365,667
+                                    Z">
+
+                        </Path>
+
+                        <!-- HOVER EFEKTLERİ -->
+                        <Canvas x:Name="TableHoverLayer"
+                                Width="1600"
+                                Height="900"
+                                Panel.ZIndex="50"
+                                IsHitTestVisible="False"/>
+
+                    </Canvas>
+
+                </Viewbox>
+
+                <!-- SABİT BOYUTLU SALON ARAÇLARI -->
+                <!-- Viewbox dışında olduklarından pencere
+                     küçülünce küçülmezler. -->
+
+                <!-- SAĞ ÜST: DAY COUNTER -->
+                <Border x:Name="DayCounterTool"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,25,25,0"
+                        Width="185"
+                        Height="74"
+                        CornerRadius="10"
+                        BorderBrush="#B0804E"
+                        BorderThickness="1"
+                        Panel.ZIndex="20"
+                        IsHitTestVisible="False">
+
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#F0442A1A" Offset="0"/>
+                            <GradientStop Color="#F02E1D14" Offset="0.55"/>
+                            <GradientStop Color="#F0211711" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.LayoutTransform>
+                        <ScaleTransform ScaleX="0.85" ScaleY="0.85"/>
+                    </Border.LayoutTransform>
+
+                    <Grid x:Name="DayCounterPanel"
+                          Width="145"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                            <Viewbox Width="25" Height="25"
+                                     VerticalAlignment="Center"
+                                     Margin="0,0,9,0">
+                                <Canvas Width="24" Height="24">
+                                    <Path Stroke="#F2BE7B"
+                                      StrokeThickness="1.8"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      Fill="Transparent"
+                                      Data="M5,5 L19,5
+                                            Q21,5 21,7
+                                            L21,19
+                                            Q21,21 19,21
+                                            L5,21
+                                            Q3,21 3,19
+                                            L3,7
+                                            Q3,5 5,5 Z
+                                            M8,3 L8,8
+                                            M16,3 L16,8
+                                            M3,10 L21,10"/>
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="{Binding DayLabel}"
+                                       Foreground="#FFF0DC"
+                                       FontFamily="Segoe UI"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+
+                        <Grid Grid.Row="1" Width="145" Height="5"
+                              Margin="0,9,0,0"
+                              HorizontalAlignment="Center"
+                              ClipToBounds="True">
+                            <Border Background="#65462F" CornerRadius="2.5"/>
+                            <Border Width="145"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="2.5"
+                                    RenderTransformOrigin="0,0.5">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#C28B4C" Offset="0"/>
+                                        <GradientStop Color="#F5CC8B" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleX="{Binding DayProgressFraction}"/>
+                                </Border.RenderTransform>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+            </Grid>
+
+            <!-- SAĞ TARAF: KITCHEN EKRANI -->
+            <views:KitchenView x:Name="KitchenPage"
+                               Grid.Column="1"
+                               Visibility="Collapsed"/>
+
+            <!-- NEW ORDER EKRANI -->
+            <views:NewOrderView x:Name="NewOrderPage"
+                                Grid.Column="1"
+                                Visibility="Collapsed"/>
+
+            <views:MenuManagementView x:Name="MenuManagementPage"
+                                      Grid.Column="1" Visibility="Collapsed"/>
+
+            <views:AnalyticsView x:Name="AnalyticsPage"
+                                 Grid.Column="1" Visibility="Collapsed"/>
+
+            <views:SettingsView x:Name="SettingsPage"
+                                Grid.Column="1" Visibility="Collapsed"/>
+
+            <!-- TABLE DETAIL OVERLAY -->
+            <Grid x:Name="TableDetailOverlay"
+                  Grid.Column="1"
+                  Panel.ZIndex="100"
+                  Background="#801A1719"
+                  Visibility="Collapsed"
+                  ClipToBounds="True">
+
+                <views:TableDetailView
+                    x:Name="TableDetailPage"
+                    Focusable="True"/>
+
+            </Grid>
+
+        </Grid>
+
+        <!-- Visual frame only: no layout or hit-test changes. -->
+        <Border x:Name="WindowFrameOutline"
+                Grid.RowSpan="2"
+                Panel.ZIndex="1000"
+                BorderBrush="#503B2B"
+                BorderThickness="1"
+                CornerRadius="6"
+                SnapsToDevicePixels="True"
+                IsHitTestVisible="False"/>
+
+    </Grid>
+
+</Window>
+
